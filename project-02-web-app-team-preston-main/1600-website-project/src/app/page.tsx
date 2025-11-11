@@ -9,6 +9,7 @@ export default function Page() {
   async function onSubmit(e: React.FormEvent) {
     // TO DO: Milestone 2
   }
+  console.log("Sign in page")
   return (
     <main>
       <div className='relative w-screen min-h-screen'>
@@ -36,7 +37,7 @@ export default function Page() {
                     Sign In
                   </button>
                   <Link href={'/create-user'} className="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
-                    Create User
+                    Create User!!!
                   </Link>
                 </div>
               </form>
