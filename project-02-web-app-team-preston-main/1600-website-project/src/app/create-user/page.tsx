@@ -1,15 +1,30 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
+import "@/app/firebase";
 
 export default function Page() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   async function onSubmit(e: React.FormEvent) {
-    // TO DO: Milestone 2
+    const auth = getAuth();
+    createUserWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      // Signed up 
+      const user = userCredential.user;
+      console.log(user); 
+      // ...
+    })
+    .catch((error) => {
+      console.log("There's an error somewhere");
+      const errorCode = error.code;
+      const errorMessage = error.message;
+      // ..
+    });
   }
-  console.log("Sign in page")
+  console.log("Sign up page")
   return (
     <main>
       <div className='relative w-screen min-h-screen'>
@@ -41,7 +56,7 @@ export default function Page() {
                 
                 <div className=" flex items-center justify-between">
 
-                  <Link href={'/create-user'} className="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-6 rounded focus:outline-none focus:shadow-outline" type="submit">
+                  <Link href={'/create-user'} className="bg-indigo-800 hover:bg-indigo-600 text-white font-bold py-2 px-6 rounded focus:outline-none focus:shadow-outline" type="submit">
                     Create User
                   </Link>
                 </div>
