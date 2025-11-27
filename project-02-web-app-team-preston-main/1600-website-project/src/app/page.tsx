@@ -2,21 +2,25 @@
 import Link from "next/link";
 import { useState } from "react";
 import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
-import "@/app/firebase";
+import "../../firebase";
+import { redirect, useRouter } from 'next/navigation'
+import { auth } from "../../firebase";
 
 
 
 export default function Page() {
+  
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   async function onSubmit(e: React.FormEvent) {
-  const auth = getAuth();
+    e.preventDefault();
       signInWithEmailAndPassword(auth, email, password)
       .then((userCredential) => {
         // Signed in 
         const user = userCredential.user;
         console.log(user)
+
         // ...
       })
       .catch((error) => {
@@ -24,8 +28,8 @@ export default function Page() {
         const errorCode = error.code;
         const errorMessage = error.message;
       });
+      redirect('/signed-in');
   }
-  console.log("Sign in page")
   return (
     <main>
       <div className='relative w-screen min-h-screen'>
