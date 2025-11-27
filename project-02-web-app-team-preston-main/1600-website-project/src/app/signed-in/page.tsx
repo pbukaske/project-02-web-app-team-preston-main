@@ -2,14 +2,15 @@
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import "../../../firebase";
 import Image from 'next/image'
-import { useState } from 'react';
 import Link from "next/link";
+import { useState, useEffect } from 'react';
 
 
 
 export default function Page() {
     const[info, setInfo] = useState("0");
     const auth = getAuth();
+    useEffect(() => {
     onAuthStateChanged(auth, (user) => {
         if(user) {
             const uid = user.uid;
@@ -19,6 +20,7 @@ export default function Page() {
             //user is signed in
         }
     })
+    },[info, auth]);
     return (
         <main>
         <div>
