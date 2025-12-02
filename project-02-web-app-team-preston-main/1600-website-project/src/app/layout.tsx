@@ -1,15 +1,16 @@
 
-import "./globals.css";
-
+import "./globals.css"; 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html className="dark" lang="en">
       <body>
+        <div className="bg-white dark:bg-black">
         {children}
+        </div>
       </body>
     </html>
   );
